@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- ATELIER NACRE — L'institut — Atelier Nacre, Castres. Personnalisation : voir le bloc en tête de index.html -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'institut et la praticienne — Atelier Nacre, Castres</title>
+  <meta name="description" content="Le déroulé d'un soin en quatre temps, les cabines et Claire Fabre, esthéticienne diplômée depuis 2009. Institut de beauté au centre de Castres.">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="canonical" href="https://atelier-nacre.example/institut.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="L'institut — Atelier Nacre, Castres">
+  <meta property="og:description" content="Le rituel, le lieu et la praticienne.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gloock&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('has-motion');
+        setTimeout(function () { if (!window.__anMotion) d.classList.remove('has-motion'); }, 3000);
+      }
+    })(document.documentElement);
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Atelier Nacre",
+    "description": "Institut de beauté à Castres : soins visage, beauté du regard, épilation, manucure, massages et soins corps.",
+    "url": "https://atelier-nacre.example/",
+    "image": "https://atelier-nacre.example/images/og-image.jpg",
+    "telephone": "+33563000000",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12 rue Fictive",
+      "postalCode": "81100",
+      "addressLocality": "Castres",
+      "addressRegion": "Occitanie",
+      "addressCountry": "FR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 43.6059, "longitude": 2.2410 },
+    "areaServed": ["Castres", "Mazamet", "Soual", "Labruguière", "Lautrec"],
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/"]
+  }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="Atelier Nacre, retour à l'accueil">Atelier <em>Nacre</em></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="soins.html">Soins &amp; tarifs</a></li>
+          <li><a href="institut.html" aria-current="page">L'institut</a></li>
+          <li><a href="index.html#cadeau">Bon cadeau</a></li>
+          <li><a href="rendez-vous.html">Rendez-vous</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--line header__cta" href="rendez-vous.html"><span>Prendre rendez-vous</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+        <span class="burger__label">Menu</span>
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE PLEIN ÉCRAN -->
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Menu mobile">
+      <ol class="menu__list">
+        <li style="--i:0"><a href="index.html"><span>01</span>Accueil</a></li>
+        <li style="--i:1"><a href="soins.html"><span>02</span>Soins &amp; tarifs</a></li>
+        <li style="--i:2"><a href="institut.html" aria-current="page"><span>03</span>L'institut</a></li>
+        <li style="--i:3"><a href="index.html#cadeau"><span>04</span>Bon cadeau</a></li>
+        <li style="--i:4"><a href="rendez-vous.html"><span>05</span>Rendez-vous</a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot">
+      <a href="tel:+33563000000">05 63 00 00 00</a>
+      <p>12 rue Fictive, 81100 Castres<br>Du mardi au samedi, sur rendez-vous</p>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="eyebrow"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> L'institut</p>
+      <h1 class="page-hero__title" id="page-title" data-split data-anim>
+        <span class="line"><span>L'institut,</span></span>
+        <span class="line"><span>de <em>près.</em></span></span>
+      </h1>
+      <div class="page-hero__text">
+        <p>Deux cabines, un poste ongles côté vitrine et une seule praticienne. Voici comment se passe un soin, et qui vous accueille.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 01 LE RITUEL ===================== -->
+    <section class="rituel rituel--first" id="rituel" aria-labelledby="rituel-title" data-rituel>
+      <div class="rituel__intro">
+        <span class="section__num">01</span>
+        <p class="eyebrow">Le rituel</p>
+        <h2 class="title" id="rituel-title" data-split>
+          <span class="line"><span>Un soin se déroule</span></span>
+          <span class="line"><span>en <em>quatre temps.</em></span></span>
+        </h2>
+        <p class="rituel__hint" aria-hidden="true">Faites glisser →</p>
+      </div>
+
+      <div class="rituel__track" data-rituel-track>
+        <article class="step">
+          <span class="step__big" aria-hidden="true">i</span>
+          <p class="step__time">5 minutes</p>
+          <h3 class="step__title">L'accueil</h3>
+          <p>Une tisane de la maison, un vestiaire pour poser vos affaires. Le téléphone reste dans le sac : la cabine est faite pour ça.</p>
+        </article>
+        <article class="step">
+          <span class="step__big" aria-hidden="true">ii</span>
+          <p class="step__time">10 minutes</p>
+          <h3 class="step__title">Le diagnostic</h3>
+          <p>Lumière froide, loupe, questions simples : type de peau, sensibilités, traitements en cours. On ajuste le protocole ici, pas sur une fiche toute faite.</p>
+        </article>
+        <article class="step">
+          <span class="step__big" aria-hidden="true">iii</span>
+          <p class="step__time">30 à 60 minutes</p>
+          <h3 class="step__title">Le soin</h3>
+          <p>Table chauffée, gestes lents, musique très basse ou pas de musique du tout, selon vous. On vous prévient avant chaque étape.</p>
+        </article>
+        <article class="step">
+          <span class="step__big" aria-hidden="true">iv</span>
+          <p class="step__time">5 minutes</p>
+          <h3 class="step__title">Les conseils</h3>
+          <p>Ce qu'il faut faire, et surtout éviter, dans les 48 heures. Une fiche écrite à la main si besoin. Aucun produit à acheter pour repartir.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 02 LE LIEU ===================== -->
+    <section class="section institut" id="institut" aria-labelledby="institut-title">
+      <header class="section__head section__head--wide">
+        <span class="section__num">02</span>
+        <p class="eyebrow">L'institut</p>
+        <h2 class="title" id="institut-title" data-split>
+          <span class="line"><span>Quarante mètres carrés</span></span>
+          <span class="line"><span>de <em>calme</em> en <span class="nw">centre-ville.</span></span></span>
+        </h2>
+      </header>
+
+      <div class="gallery">
+        <figure class="gallery__item g1" data-reveal-media>
+          <div class="media"><div class="media__inner ph ph--2" role="img" aria-label="Accueil de l'institut avec banquette en velours olive et luminaire en papier"></div></div>
+          <figcaption class="caption">L'accueil</figcaption>
+        </figure>
+        <figure class="gallery__item g2" data-reveal-media>
+          <div class="media"><div class="media__inner ph ph--1" role="img" aria-label="Table de soin chauffée sous une fenêtre voilée de lin"></div></div>
+          <figcaption class="caption">Cabine n°2</figcaption>
+        </figure>
+        <figure class="gallery__item g3" data-reveal-media>
+          <div class="media"><div class="media__inner ph ph--3" role="img" aria-label="Pots de crème et pinceaux alignés sur un plateau en céramique"></div></div>
+          <figcaption class="caption">Les produits, sans parfum ajouté</figcaption>
+        </figure>
+        <figure class="gallery__item g4" data-reveal-media>
+          <div class="media"><div class="media__inner ph ph--6" role="img" aria-label="Poste de manucure en bois clair près de la vitrine"></div></div>
+          <figcaption class="caption">Le poste ongles, côté vitrine</figcaption>
+        </figure>
+        <p class="gallery__note">Accès de plain-pied. Parking du Mail à 3 minutes à pied.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 03 LA PRATICIENNE ===================== -->
+    <section class="section praticienne" aria-labelledby="praticienne-title">
+      <div class="praticienne__text">
+        <header class="section__head">
+          <span class="section__num">03</span>
+          <p class="eyebrow">La praticienne</p>
+        </header>
+        <h2 class="title" id="praticienne-title" data-split>
+          <span class="line"><span>Claire Fabre,</span></span>
+          <span class="line"><span><em>quinze ans</em> de cabine.</span></span>
+        </h2>
+        <p class="lead">« J'ai appris le métier dans un spa d'hôtel à Toulouse. J'ai ouvert l'Atelier pour travailler comme j'aime : une cliente à la fois, sans regarder la pendule. »</p>
+      </div>
+
+      <figure class="praticienne__media" data-reveal-media>
+        <div class="media media--tall"><div class="media__inner ph ph--5" role="img" aria-label="Portrait de Claire Fabre, mains posées sur un linge, dans la cabine"></div></div>
+        <figcaption class="caption">Claire, cabine n°1</figcaption>
+      </figure>
+
+      <dl class="parcours">
+        <div><dt>2009</dt><dd>CAP Esthétique, Toulouse</dd></div>
+        <div><dt>2011</dt><dd>BP Esthétique-cosmétique</dd></div>
+        <div><dt>2011 → 2017</dt><dd>Spa d'hôtel, Toulouse</dd></div>
+        <div><dt>2019</dt><dd>Formation cils &amp; brow lift</dd></div>
+        <div><dt>2021</dt><dd>Ouverture de l'Atelier</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <p class="eyebrow">Atelier Nacre</p>
+        <p>Institut de beauté<br>12 rue Fictive, 81100 Castres<br><a href="tel:+33563000000">05 63 00 00 00</a></p>
+      </div>
+      <nav aria-label="Liens du pied de page">
+        <ul class="footer__links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="soins.html">Soins &amp; tarifs</a></li>
+          <li><a href="institut.html">L'institut</a></li>
+          <li><a href="index.html#cadeau">Bon cadeau</a></li>
+          <li><a href="rendez-vous.html">Rendez-vous</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        </ul>
+      </nav>
+      <div class="footer__legal">
+        <button type="button" class="link" data-open-mentions>Mentions légales</button>
+        <p>Site réalisé par <a href="#">Vitrine &amp; Co</a></p>
+        <p class="footer__demo">Maquette de démonstration — institut fictif</p>
+      </div>
+    </div>
+    <p class="footer__giant" aria-hidden="true">Atelier <em>Nacre</em></p>
+  </footer>
+
+  <!-- Barre d'action mobile -->
+  <div class="mobile-bar">
+    <a href="tel:+33563000000">Appeler</a>
+    <a href="rendez-vous.html">Réserver</a>
+  </div>
+
+  <!-- ===================== MODALE MENTIONS LÉGALES ===================== -->
+  <dialog class="modal" id="mentions" aria-labelledby="mentions-title">
+    <div class="modal__inner">
+      <button type="button" class="modal__close" data-close-mentions aria-label="Fermer les mentions légales">Fermer</button>
+      <h2 id="mentions-title">Mentions légales</h2>
+      <h3>Éditeur</h3>
+      <p>Atelier Nacre (institut fictif — maquette de démonstration)<br>12 rue Fictive, 81100 Castres — 05 63 00 00 00<br>SIRET : à compléter — Responsable de la publication : Claire Fabre</p>
+      <h3>Conception</h3>
+      <p>Vitrine &amp; Co — Soual (Tarn)</p>
+      <h3>Hébergement</h3>
+      <p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA (ou GitHub Pages, GitHub Inc., à adapter).</p>
+      <h3>Données personnelles</h3>
+      <p>Les informations envoyées par le formulaire (nom, téléphone, soin, message) servent uniquement à traiter votre demande de rendez-vous. Elles sont transmises via Formspree et conservées au maximum 12 mois. Vous pouvez demander leur consultation ou leur suppression par téléphone ou à l'institut.</p>
+      <h3>Cookies</h3>
+      <p>Ce site ne dépose aucun cookie de mesure d'audience ni publicitaire. La carte OpenStreetMap peut déposer des cookies techniques.</p>
+    </div>
+  </dialog>
+</body>
+</html>
