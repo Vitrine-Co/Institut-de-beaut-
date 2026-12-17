@@ -49,7 +49,7 @@ Anti-spam : champ caché `_gotcha` déjà en place. Les erreurs sont affichées 
 
 | Quoi | Où |
 |---|---|
-| Couleurs | `css/style.css` → bloc `:root` (5 couleurs + 2 nuances AA) |
+| Couleurs | `css/style.css` → bloc `:root` (5 couleurs : prune #4A2D50, mauve #A9708B, ivoire, sable, encre + 2 nuances AA) |
 | Polices | `:root` (`--font-titre`, `--font-accent`, `--font-texte`) **et** le lien Google Fonts dans le `<head>` des 4 pages |
 | Nom, adresse, téléphone | rechercher/remplacer `Atelier Nacre`, `12 rue Fictive`, `05 63 00 00 00`, `+33563000000` dans les 4 pages |
 | Horaires | `rendez-vous.html` + bloc JSON-LD (`openingHoursSpecification`) dans index, institut et rendez-vous |

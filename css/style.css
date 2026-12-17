@@ -12,9 +12,9 @@
 :root {
   /* Palette */
   --ivoire: #F4EFE6;
-  --olive: #3E4430;
-  --argile: #B9785A;
-  --argile-fonce: #8E5639;   /* version AA de l'argile pour du petit texte sur ivoire */
+  --olive: #4A2D50;          /* couleur principale : violet prune */
+  --argile: #A9708B;         /* accent : vieux mauve */
+  --argile-fonce: #8A4F6E;   /* version AA de l'accent pour du petit texte sur ivoire */
   --sable: #E3D7C3;
   --encre: #1E1D1A;
   --gris: #5C5A52;           /* texte secondaire, contraste AA sur ivoire */
@@ -285,8 +285,8 @@ em {
 /* 2 — olive, lueur chaude */
 .ph--2 {
   background:
-    radial-gradient(circle at 70% 30%, rgba(185, 120, 90, 0.45), transparent 45%),
-    linear-gradient(170deg, #4B523A 0%, #2E3224 100%);
+    radial-gradient(circle at 70% 30%, rgba(169, 112, 139, 0.45), transparent 45%),
+    linear-gradient(170deg, #5A3A61 0%, #33203A 100%);
   color: var(--ivoire);
 }
 .ph--2::before {
@@ -318,7 +318,7 @@ em {
 /* 5 — portrait abstrait */
 .ph--5 {
   background:
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(62, 68, 48, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74, 45, 80, 0.35), transparent 70%),
     linear-gradient(180deg, #DCC9AC 0%, #C8AE8A 100%);
   color: var(--encre);
 }
@@ -330,7 +330,7 @@ em {
 /* 6 — poste ongles, bois clair */
 .ph--6 {
   background:
-    linear-gradient(0deg, rgba(62, 68, 48, 0.15) 0 38%, transparent 38%),
+    linear-gradient(0deg, rgba(74, 45, 80, 0.15) 0 38%, transparent 38%),
     linear-gradient(160deg, #A4A383 0%, #77795A 100%);
   color: var(--ivoire);
 }
