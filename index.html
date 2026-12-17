@@ -10,7 +10,7 @@
   3. Horaires                → rendez-vous.html + JSON-LD (index, institut, rendez-vous)
   4. Formspree               → remplacer VOTRE_ID dans le formulaire (rendez-vous.html)
   5. Lien de réservation     → href="#" du bouton Planity (rendez-vous.html)
-  6. Photos                  → voir README.md (remplacer les .media__inner placeholders)
+  6. Photos                  → dossier images/ (WebP, voir README.md)
   7. Carte                   → src de l'iframe OpenStreetMap dans rendez-vous.html (bbox + marker)
   ==========================================================================
 -->
@@ -163,14 +163,14 @@
 
         <figure class="hero__media" data-reveal-media>
           <div class="media media--tall">
-            <div class="media__inner ph ph--1" role="img" aria-label="Cabine de soin baignée de lumière du matin, linge en lin plié sur la table"></div>
+            <img class="media__inner" src="images/cabine-1.webp" alt="Cabine de soin éclairée par une grande fenêtre, table recouverte d'un linge rosé" width="1200" height="1720" loading="eager" fetchpriority="high" decoding="async">
           </div>
           <figcaption class="caption">Cabine n°1 — lumière du matin</figcaption>
         </figure>
 
         <figure class="hero__media-small" data-reveal-media>
           <div class="media media--square">
-            <div class="media__inner ph ph--3" role="img" aria-label="Flacon d'huile ambrée posé sur une pierre"></div>
+            <img class="media__inner" src="images/huile.webp" alt="Goutte d'huile ambrée versée d'un compte-gouttes dans le creux de la main" width="1000" height="1000" loading="lazy" decoding="async">
           </div>
         </figure>
 
@@ -223,7 +223,7 @@
       </header>
 
       <ol class="soins__list" data-soins>
-        <li class="soin" data-ph="1">
+        <li class="soin" data-ph="1" data-img="images/soin-visage.webp">
           <h3 class="soin__h">
             <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-visage">
               <span class="soin__num">01</span>
@@ -245,7 +245,7 @@
           </div>
         </li>
 
-        <li class="soin" data-ph="3">
+        <li class="soin" data-ph="3" data-img="images/soin-regard.webp">
           <h3 class="soin__h">
             <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-regard">
               <span class="soin__num">02</span>
@@ -268,7 +268,7 @@
           </div>
         </li>
 
-        <li class="soin" data-ph="4">
+        <li class="soin" data-ph="4" data-img="images/soin-epilation.webp">
           <h3 class="soin__h">
             <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-epilation">
               <span class="soin__num">03</span>
@@ -290,7 +290,7 @@
           </div>
         </li>
 
-        <li class="soin" data-ph="2">
+        <li class="soin" data-ph="2" data-img="images/soin-mains.webp">
           <h3 class="soin__h">
             <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-mains">
               <span class="soin__num">04</span>
@@ -312,7 +312,7 @@
           </div>
         </li>
 
-        <li class="soin" data-ph="5">
+        <li class="soin" data-ph="5" data-img="images/soin-massages.webp">
           <h3 class="soin__h">
             <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-massages">
               <span class="soin__num">05</span>
@@ -334,7 +334,7 @@
           </div>
         </li>
 
-        <li class="soin" data-ph="6">
+        <li class="soin" data-ph="6" data-img="images/soin-corps.webp">
           <h3 class="soin__h">
             <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-corps">
               <span class="soin__num">06</span>

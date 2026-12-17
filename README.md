@@ -64,10 +64,11 @@ si un rechercher/remplacer ne trouve rien, cherchez `05` seul.
 
 ## Photos
 
-Le téléchargement des photos était bloqué lors de la création : les images sont des **placeholders CSS**
-(aplats, arche, grain, légende en italique qui décrit la photo attendue).
+Photos de démonstration Unsplash (licence libre), déjà recadrées et compressées en WebP dans `images/`.
+Pour un vrai client, remplacer simplement les fichiers en gardant les mêmes noms (ou les mêmes proportions).
+Les placeholders CSS (`.ph`) restent disponibles en secours.
 
-Pour mettre une vraie photo, remplacer le `<div>` placeholder par une image, en gardant la classe
+Pour remettre une photo à la place d'un placeholder, remplacer le `<div>` placeholder par une image, en gardant la classe
 `media__inner` (et `data-parallax` s'il y était) :
 
 ```html
