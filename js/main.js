@@ -90,14 +90,22 @@
   }
   const regles = {
     soin: v => v ? '' : 'Choisissez un soin, ou « Conseillez-moi ».',
+    jour: v => {
+      if (!v) return '';
+      const d = new Date(v + 'T00:00:00Z');
+      if (d.getTime() < jour0) return 'Cette date est passée. Choisissez un autre jour.';
+      return ferie(d) || !heures[d.getUTCDay()] ? 'L’institut est fermé ce jour-là. Choisissez du mardi au samedi, hors jours fériés.' : '';
+    },
     prenom: v => v.trim() ? '' : 'Indiquez votre prénom.',
     tel: v => /^(?:\+33|0033|0)[1-9]\d{8}$/.test(v.replace(/[\s.()-]/g, '')) ? '' : 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.'
   };
+  $('#jour').min = new Date(jour0).toISOString().slice(0, 10);
   const verifier = id => { const c = document.getElementById(id), m = regles[id](c.value); signaler(c, m); return !m; };
-  Object.keys(regles).forEach(id => document.getElementById(id).addEventListener('input', e => { if (e.target.hasAttribute('aria-invalid') && !regles[id](e.target.value)) signaler(e.target, ''); }));
+  Object.keys(regles).forEach(id => document.getElementById(id).addEventListener('input', e => { if (id === 'jour') return void (e.target.value.startsWith('2') && verifier(id));
+    if (e.target.hasAttribute('aria-invalid') && !regles[id](e.target.value)) signaler(e.target, ''); }));
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const faux = Object.keys(regles).filter(id => !verifier(id));
+    const faux = ['soin', 'prenom', 'tel', 'jour'].filter(id => !verifier(id));
     if (faux.length) { document.getElementById(faux[0]).focus(); return; }
     // Confirmation à la place du formulaire, toujours visible au-dessus de la barre du bas
     const merci = document.createElement('div');

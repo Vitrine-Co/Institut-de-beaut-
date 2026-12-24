@@ -31,7 +31,7 @@ h3{font-size:1.6rem;letter-spacing:-.025em;line-height:1.1}
 .tete{background:var(--c);color:var(--e);display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,3.4vw,56px);position:relative;z-index:5}
 .marque{font-size:1.65rem;font-weight:700;letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .nav{display:flex;gap:clamp(16px,2.2vw,34px)}.nav a,.tete>a:last-child{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none}.nav a:hover{text-decoration:underline}
-.menu{display:none}.menu summary{cursor:pointer;list-style:none;min-height:44px;padding:0 6px;display:flex;align-items:center;font-weight:600}.menu summary::-webkit-details-marker{display:none}
+.menu:not([open]) .m-fermer,.menu[open] .m-ouvrir{display:none}.menu{display:none}.menu summary{cursor:pointer;list-style:none;min-height:44px;padding:0 6px;display:flex;align-items:center;font-weight:600}.menu summary::-webkit-details-marker{display:none}
 .menu nav{position:absolute;left:0;right:0;top:100%;background:var(--e);color:var(--b,var(--c));padding:8px 18px 22px;display:grid}
 .menu nav a{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;text-decoration:none;padding:12px 0}
 
@@ -40,7 +40,7 @@ h3{font-size:1.6rem;letter-spacing:-.025em;line-height:1.1}
 .accueil h1 small{display:block;font-size:clamp(1.2rem,1.8vw,1.7rem);letter-spacing:-.01em;line-height:1.2;font-weight:600;margin-bottom:16px}
 .main{position:absolute;right:0;top:0;width:46vw;height:100%}
 .teinte{fill:var(--c);transition:fill .45s}
-.nuancier{border:0;padding:0;min-width:0;margin-top:34px}.avis{font-size:1rem!important}.quand{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quand select{padding-left:12px!important;padding-right:32px!important;background-position:right 11px center!important;text-overflow:ellipsis}.quand>div{display:grid;min-width:0}
+.nuancier{border:0;padding:0;min-width:0;margin-top:34px}.avis{font-size:1rem!important}.quand{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quand select{padding-left:12px!important;padding-right:32px!important;background-position:right 11px center!important;text-overflow:ellipsis}.quand>div{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}#jour{min-width:0;padding:8px 10px}
 .poser,.bon-lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.bon-lien{display:flex;margin-top:8px;width:max-content}.r-infos>.mail a{display:inline;padding:12px 0;font-weight:600}
 .nuancier legend{position:absolute;clip-path:inset(50%)}.nuancier{padding-top:10px}
 .rangee{display:flex;gap:10px;align-items:flex-end}
@@ -59,7 +59,7 @@ h3{font-size:1.6rem;letter-spacing:-.025em;line-height:1.1}
 .aussi .bouton{background:var(--d);color:#fff}
 
 .soins{display:grid;grid-template-columns:minmax(280px,5fr) 8fr;gap:clamp(30px,6vw,110px);padding:110px clamp(18px,3.4vw,56px);max-width:1500px;margin:auto}
-.s-choix{position:sticky;top:36px;align-self:start}
+.s-choix{position:sticky;top:110px;align-self:start}
 .temps{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}.temps[hidden]{display:none}
 .temps button{font:500 1.4rem/1.1 Bricolage,sans-serif;letter-spacing:-.02em;color:inherit;background:var(--l);border:0;min-height:56px;padding:6px 20px 8px;border-radius:8px 8px 26px 26px;cursor:pointer;transition:background-color .2s}
 .temps button:hover{box-shadow:inset 0 0 0 2px var(--d)}.temps [aria-pressed=true],.temps [aria-pressed=true]:hover{background:var(--c);color:var(--e)}
@@ -74,7 +74,7 @@ h3{font-size:1.6rem;letter-spacing:-.025em;line-height:1.1}
 [hidden]{display:none!important}
 
 .claire{background:var(--d);color:#fff;display:grid;grid-template-columns:38vw minmax(0,1fr);gap:clamp(30px,4.5vw,80px);align-items:center;padding-right:clamp(18px,6vw,110px)}
-.claire figure{position:relative;height:100%;min-height:680px}.claire figure img{position:absolute;inset:0;width:100%;height:100%;object-position:60% 50%}figcaption{position:absolute;left:0;bottom:0;background:var(--d);font-size:.875rem;padding:5px 12px}.garanties{display:grid;grid-template-columns:1fr 1fr;gap:12px 34px}.garanties li{border-top:1px solid #ffffff80;padding-top:10px}
+.claire figure{position:relative;height:100%;min-height:680px}.claire figure{overflow:hidden}.claire figure img{position:absolute;top:0;left:0;width:100%;height:128%;max-width:none;object-position:60% 0}figcaption{position:absolute;left:0;bottom:0;background:var(--d);font-size:.875rem;padding:5px 12px}.garanties{display:grid;grid-template-columns:1fr 1fr;gap:12px 34px}.garanties li{border-top:1px solid #ffffff80;padding-top:10px}
 .c-txt{padding:70px 0}.c-txt>p{margin:22px 0;max-width:58ch;font-size:1.15rem}.c-txt h3{margin:38px 0 14px}
 /* une heure à l'échelle : la largeur de chaque barre suit les minutes */
 .heure li{display:grid;grid-template-columns:170px 64px 1fr;gap:16px;align-items:center;padding:7px 0}
@@ -98,7 +98,7 @@ input:not([type=radio]),select,textarea{scroll-margin-top:90px;font:inherit;colo
 .erreur{color:#b00020;font-weight:600;font-size:1rem;margin-top:5px}
 .recap{display:flex;align-items:center;gap:10px;font-weight:600}.pastille{width:26px;height:32px;background:var(--c);border-radius:5px 5px 13px 13px;box-shadow:0 0 0 1px var(--d);transition:background-color .45s}
 form .bouton{background:var(--d);color:#fff;margin:26px 0 12px}
-.petit a{padding:12px 0}
+.petit a{padding:14px 0}
 .gros-tel{display:inline-block;font-size:clamp(2rem,3.6vw,3.1rem);font-weight:700;letter-spacing:-.04em;margin:16px 0 14px;text-decoration-thickness:3px}
 table{border-collapse:collapse;width:100%;margin-bottom:20px}th,td{text-align:left;font-weight:500;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--d) 28%,transparent)}td{text-align:right}
 .jour th,.jour td{font-weight:700}
@@ -109,6 +109,7 @@ table{border-collapse:collapse;width:100%;margin-bottom:20px}th,td{text-align:le
 .barre{display:none}
 .texte{max-width:760px;margin:auto;padding:60px 18px 90px}.texte h1{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:26px}.texte h2{font-size:1.6rem;letter-spacing:-.025em;margin:34px 0 8px}.texte .bouton{background:var(--d);color:#fff;margin-top:22px}
 
+@media(min-width:761px){.tete{position:sticky;top:0;padding-top:8px;padding-bottom:8px}html{scroll-padding-top:60px}}
 @media(max-width:1050px){.aussi{grid-template-columns:38vw 1fr;padding-right:24px}.claire{grid-template-columns:36vw 1fr;padding-right:24px}.vernis{width:68px}.ongle{height:66px}.vernis input:checked+.ongle{height:86px}.vernis:hover .ongle{height:74px}.heure li{grid-template-columns:110px 64px 1fr}.nav a:nth-child(3),.nav a:nth-child(4){display:none}}
 @media(max-width:760px){
 .nav{display:none}.menu{display:block}.tete{padding:4px 18px}
@@ -124,7 +125,7 @@ table{border-collapse:collapse;width:100%;margin-bottom:20px}th,td{text-align:le
 .soins{display:block;padding:64px 18px}.s-choix{position:static}.temps{display:flex;flex-wrap:wrap;gap:4px 2px;margin:20px 0 26px}.temps button,.temps [aria-pressed=true]{font-size:1.2rem;margin:0;padding:6px 14px 8px;min-height:48px;background:var(--l)}
 .temps [aria-pressed=true]{background:var(--c)}
 .famille li{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0 4px}.l-prix{grid-column:2;grid-row:1;align-self:start}.l-min{grid-column:1;grid-row:2;text-align:left}.l-go{grid-column:2;grid-row:2}
-.claire{display:block;padding:0}.claire figure{height:300px;min-height:0}.c-txt{padding:44px 18px 56px}
+.claire{display:block;padding:0}.claire figure{height:300px;min-height:0}.claire figure img{height:100%;object-position:60% 50%}.c-txt{padding:44px 18px 56px}
 .heure li{grid-template-columns:62px 1fr;gap:3px 10px;padding:8px 0}.heure li:before{grid-column:1/3;height:16px}
 .cadeau{grid-template-columns:minmax(0,1fr)}.cadeau>div:first-child{padding:60px 18px 36px}.offrir{min-height:560px}.cadeau .bouton{width:100%;white-space:normal}
 .garanties{grid-template-columns:1fr}.rdv{grid-template-columns:minmax(0,1fr)}.merci{padding:28px 22px 44px}.merci .bouton{white-space:normal}.famille summary{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:8px 0}.famille summary h3{grid-column:1}.famille summary span{grid-column:1;margin:0}.famille summary:after{grid-column:2;grid-row:1/3}.rdv>div{padding:60px 18px}
