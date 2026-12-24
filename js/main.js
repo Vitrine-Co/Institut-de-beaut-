@@ -3,7 +3,9 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* ---- Nuancier : la teinte choisie colore les ongles, le site et la demande ---- */
+  const garder = v => { try { return v ? sessionStorage.setItem('vernis', v) : sessionStorage.getItem('vernis'); } catch { return null; } };
   const appliquer = radio => {
+    garder(radio.value);
     document.documentElement.dataset.teinte = radio.value;
     $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--c').trim();
     $('#mot').textContent = radio.dataset.mot;
@@ -11,33 +13,34 @@
   };
   $$('[name=teinte]').forEach(r => r.addEventListener('change', () => appliquer(r)));
   // Au retour arrière, le navigateur peut garder un autre choix coché.
-  addEventListener('pageshow', () => { const r = $('[name=teinte]:checked'); if (r.value !== document.documentElement.dataset.teinte) appliquer(r); lierVernis(); });
+  addEventListener('pageshow', () => { const g = garder() && $(`[name=teinte][value="${garder()}"]`); if (g) g.checked = true; const r = $('[name=teinte]:checked'); if (g || r.value !== document.documentElement.dataset.teinte) appliquer(r); lierVernis(); });
   // Le vernis n'accompagne la demande que pour un soin des ongles.
-  const lierVernis = () => { const o = $('#soin').selectedOptions[0], non = o.parentElement.label !== 'Ongles, mains et pieds' || /^(Manucure sans|Dépose et soin)/.test(o.value); $('#ligne-vernis').hidden = $('#champ-vernis').disabled = non; };
+  const lierVernis = () => { const o = $('#soin').selectedOptions[0], non = o.parentElement.label !== 'Ongles, mains et pieds' || /^(Manucure sans|Dépose et soin)/.test(o.value); $('#ligne-vernis').hidden = $('#champ-vernis').disabled = non; $('#l-detail').textContent = o.value === 'Bon cadeau' ? 'Quel montant ou quel soin, et pour qui ?' : 'Un détail à nous dire ? (facultatif)'; };
   $('#soin').addEventListener('change', lierVernis);
 
-  /* ---- Carte : par durée, ou par famille ---- */
+  /* ---- Carte : familles à ouvrir, ou soins triés par durée ---- */
   const zone = $('.s-liste'), temps = $$('#temps button');
   const noms = { 20: '20 minutes ou moins', 30: 'De 30 à 35 minutes', 45: 'De 45 à 50 minutes', 60: 'Une heure', 75: 'Plus d’une heure' };
-  const montrer = ({ t = '', f = '' }) => {
+  const montrer = t => {
     let n = 0;
     $$('.famille').forEach(fam => {
       let vus = 0;
       $$('li', fam).forEach(li => { li.hidden = !!t && li.dataset.t !== t; if (!li.hidden) vus++; });
-      fam.hidden = (f && fam.dataset.f !== f) || !vus;
+      fam.hidden = !vus;
       if (!fam.hidden) n += vus;
+      // Toute la carte : familles repliées, sauf la première sur grand écran
+      fam.open = !!t || (innerWidth > 760 && fam.dataset.f === 'visage');
+      $('summary span', fam).hidden = !!t;
     });
     zone.classList.toggle('filtre', !!t);
-    temps.forEach(b => b.setAttribute('aria-pressed', !f && b.dataset.t === t));
-    $('#etat').textContent = f ? `${$(`#f-${f} h3`).textContent} : ${n} soins, prix TTC. Durées accueil compris.` : t ? `${noms[t]} : ${n} soins possibles, prix TTC. Durées accueil compris.` : `Toute la carte : ${n} soins, prix TTC. Durées accueil compris.`;
-    $('#famille').value = f;
+    zone.classList.toggle('toute', !t);
+    temps.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+    $('#etat').textContent = `${t ? noms[t] + ' : ' : ''}${n} soins${t ? ' possibles' : ''}, prix TTC, accueil compris.`;
   };
-  $('#temps').hidden = $('#par-famille').hidden = false;
-  $('#famille').addEventListener('change', e => montrer({ f: e.target.value }));
-  temps.forEach(b => b.addEventListener('click', () => montrer({ t: b.dataset.t })));
-  $$('[data-famille]').forEach(a => a.addEventListener('click', () => montrer({ f: a.dataset.famille })));
-  montrer({ t: '60' });
-  $$('[data-soin]').forEach(a => a.addEventListener('click', () => { $('#soin').value = a.dataset.soin; lierVernis(); signaler($('#soin'), ''); }));
+  $('#temps').hidden = false;
+  temps.forEach(b => b.addEventListener('click', () => montrer(b.dataset.t)));
+  montrer('');
+  $$('[data-soin]').forEach(a => a.addEventListener('click', () => { if ($('#merci')) $('#merci button').click(); $('#soin').value = a.dataset.soin; lierVernis(); signaler($('#soin'), ''); }));
 
   /* ---- Menu ---- */
   const menu = $('.menu');
@@ -94,9 +97,13 @@
   Object.keys(regles).forEach(id => document.getElementById(id).addEventListener('input', e => { if (e.target.hasAttribute('aria-invalid') && !regles[id](e.target.value)) signaler(e.target, ''); }));
   form.addEventListener('submit', e => {
     e.preventDefault();
-    $('#retour').textContent = '';
     const faux = Object.keys(regles).filter(id => !verifier(id));
     if (faux.length) { document.getElementById(faux[0]).focus(); return; }
-    $('#retour').textContent = 'Démonstration : sur le vrai site, votre demande arriverait directement à l’institut. Rien n’a été envoyé.';
+    // Confirmation à la place du formulaire, toujours visible au-dessus de la barre du bas
+    const merci = document.createElement('div');
+    merci.className = 'merci'; merci.tabIndex = -1; merci.id = 'merci';
+    merci.innerHTML = '<h3>Votre demande est prête</h3><p>Démonstration : sur le vrai site, votre demande arriverait directement à l’institut. Rien n’a été envoyé.</p><button class="bouton" type="button">Faire une autre demande</button>';
+    $('button', merci).addEventListener('click', () => { merci.remove(); form.hidden = false; form.reset(); $('#recap').textContent = $('#champ-vernis').value; lierVernis(); $('#soin').focus(); });
+    form.hidden = true; form.after(merci); merci.focus({ preventScroll: true }); merci.scrollIntoView({ block: 'center' });
   });
 })();
