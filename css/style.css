@@ -40,7 +40,7 @@ h3{font-size:1.6rem;letter-spacing:-.025em;line-height:1.1}
 .accueil h1 small{display:block;font-size:clamp(1.2rem,1.8vw,1.7rem);letter-spacing:-.01em;line-height:1.2;font-weight:600;margin-bottom:16px}
 .main{position:absolute;right:0;top:0;width:46vw;height:100%}
 .teinte{fill:var(--c);transition:fill .45s}
-.nuancier{border:0;padding:0;min-width:0;margin-top:34px}.avis{font-size:1rem!important}.quand{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quand select{padding-left:12px!important;padding-right:32px!important;background-position:right 11px center!important;text-overflow:ellipsis}.quand>div{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}#jour{min-width:0;padding:8px 10px}
+.nuancier{border:0;padding:0;min-width:0;margin-top:34px}.avis{font-size:1rem!important}.quand{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quand select{padding-left:12px!important;padding-right:32px!important;background-position:right 11px center!important;text-overflow:ellipsis}.quand .erreur{grid-column:1/-1;margin:0}.quand>div{align-content:start;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}#jour{min-width:0;padding:8px 10px}
 .poser,.bon-lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.bon-lien{display:flex;margin-top:8px;width:max-content}.r-infos>.mail a{display:inline;padding:12px 0;font-weight:600}
 .nuancier legend{position:absolute;clip-path:inset(50%)}.nuancier{padding-top:10px}
 .rangee{display:flex;gap:10px;align-items:flex-end}

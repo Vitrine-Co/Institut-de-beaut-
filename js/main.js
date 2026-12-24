@@ -38,7 +38,7 @@
     $('#etat').textContent = `${t ? noms[t] + ' : ' : ''}${n} soins${t ? ' possibles' : ''}, prix TTC, accueil compris.`;
   };
   $('#temps').hidden = false;
-  temps.forEach(b => b.addEventListener('click', () => montrer(b.dataset.t)));
+  temps.forEach(b => b.addEventListener('click', () => { montrer(b.dataset.t); if (innerWidth <= 760) $('#temps').scrollIntoView(); }));
   montrer('');
   $$('[data-soin]').forEach(a => a.addEventListener('click', () => { if ($('#merci')) $('#merci button').click(); $('#soin').value = a.dataset.soin; lierVernis(); signaler($('#soin'), ''); }));
 
@@ -85,7 +85,7 @@
     const id = 'e-' + champ.id;
     let e = document.getElementById(id);
     if (!msg) { if (e) e.remove(); champ.removeAttribute('aria-invalid'); champ.removeAttribute('aria-describedby'); return; }
-    if (!e) { e = document.createElement('p'); e.id = id; e.className = 'erreur'; champ.after(e); }
+    if (!e) { e = document.createElement('p'); e.id = id; e.className = 'erreur'; (champ.id === 'jour' ? champ.closest('.quand') : champ)[champ.id === 'jour' ? 'append' : 'after'](e); }
     e.textContent = msg; champ.setAttribute('aria-invalid', 'true'); champ.setAttribute('aria-describedby', id);
   }
   const regles = {
