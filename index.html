@@ -1,489 +1,116 @@
 <!DOCTYPE html>
-<!--
-  ==========================================================================
-  ATELIER NACRE — maquette de démonstration Vitrine & Co
-  --------------------------------------------------------------------------
-  PERSONNALISATION RAPIDE (≈ 15 min pour un vrai client)
-  1. Couleurs + polices      → css/style.css, bloc :root tout en haut
-  2. Nom, adresse, tél.      → chercher « Atelier Nacre », « 12 rue Fictive »,
-                               « 05 63 00 00 00 » / « +33563000000 » dans les 2 pages
-  3. Horaires                → rendez-vous.html + JSON-LD (index, institut, rendez-vous)
-  4. Formspree               → remplacer VOTRE_ID dans le formulaire (rendez-vous.html)
-  5. Lien de réservation     → href="#" du bouton Planity (rendez-vous.html)
-  6. Photos                  → dossier images/ (WebP, voir README.md)
-  7. Carte                   → src de l'iframe OpenStreetMap dans rendez-vous.html (bbox + marker)
-  ==========================================================================
--->
-<html lang="fr">
+<html lang="fr" data-teinte="goya">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier Nacre — Institut de beauté à Castres (Tarn)</title>
-  <meta name="claude:search" content="Maquette de site vitrine pour un institut de beauté fictif à Castres. Mise en page éditoriale façon magazine, ivoire et olive, grands titres serif, liste des soins, rituel en défilement horizontal, formulaire de rendez-vous. Site one-page avec une page carte des soins et tarifs.">
-  <meta name="description" content="Institut de beauté à Castres : soins visage, rehaussement de cils, brow lift, épilation, semi-permanent, massages et soins corps. Sur rendez-vous, du mardi au samedi.">
-  <meta name="theme-color" content="#F4EFE6">
-  <link rel="canonical" href="https://atelier-nacre.example/">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Atelier Nacre — Institut de beauté à Castres">
-  <meta property="og:description" content="Soins visage, regard, mains et corps. Un institut calme, des gestes précis. Sur rendez-vous.">
-  <meta property="og:image" content="images/og-image.jpg">
-  <meta property="og:url" content="https://atelier-nacre.example/">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <!-- Polices : préconnexion + préchargement de la feuille (titres Gloock prioritaires) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gloock&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Préchargeur : une seule fois par session, jamais si mouvement réduit -->
-  <script>
-    (function (d) {
-      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      d.classList.add('js');
-      if (!reduce) {
-        d.classList.add('has-motion');
-        /* Garde-fou : si GSAP ne charge pas en 3 s, on affiche tout */
-        setTimeout(function () { if (!window.__anMotion) d.classList.remove('has-motion'); }, 3000);
-      }
-      try {
-        if (!reduce && !sessionStorage.getItem('an-seen')) d.classList.add('show-preload');
-      } catch (e) {}
-    })(document.documentElement);
-  </script>
-
-  <!-- Données structurées : SEO local -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BeautySalon",
-    "name": "Atelier Nacre",
-    "description": "Institut de beauté à Castres : soins visage, beauté du regard, épilation, manucure, massages et soins corps.",
-    "url": "https://atelier-nacre.example/",
-    "image": "https://atelier-nacre.example/images/og-image.jpg",
-    "telephone": "+33563000000",
-    "priceRange": "€€",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "12 rue Fictive",
-      "postalCode": "81100",
-      "addressLocality": "Castres",
-      "addressRegion": "Occitanie",
-      "addressCountry": "FR"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 43.6059, "longitude": 2.2410 },
-    "areaServed": ["Castres", "Mazamet", "Soual", "Labruguière", "Lautrec"],
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "19:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
-    ],
-    "sameAs": ["https://www.instagram.com/"]
-  }
-  </script>
-
-  <!-- Animations : GSAP + ScrollTrigger + Lenis (CDN) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="js/main.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Institut de beauté à Castres : ongles, soins, tarifs | Atelier Nacre</title>
+<meta name="description" content="Institut de beauté à Castres (Tarn) : ongles, visage, cils, massages et épilation. Tous les prix, une seule cliente à la fois, du mardi au samedi.">
+<link rel="canonical" href="https://vitrine-co.github.io/Institut-de-beaut-/">
+<meta name="theme-color" content="#c8172f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Atelier Nacre, institut de beauté à Castres">
+<meta property="og:description" content="Essayez votre vernis, puis choisissez votre soin selon le temps que vous avez.">
+<meta property="og:url" content="https://vitrine-co.github.io/Institut-de-beaut-/"><meta property="og:image" content="https://vitrine-co.github.io/Institut-de-beaut-/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="images/main.webp" as="image" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Atelier Nacre","description":"Institut de beauté à Castres (Tarn). Site de démonstration, institut fictif.","url":"https://vitrine-co.github.io/Institut-de-beaut-/","image":"https://vitrine-co.github.io/Institut-de-beaut-/images/partage.jpg","telephone":"+33536491840","priceRange":"8 € à 235 €","address":{"@type":"PostalAddress","streetAddress":"1, rue de l’Exemple (adresse fictive)","addressLocality":"Castres","postalCode":"81100","addressRegion":"Tarn","addressCountry":"FR"},"areaServed":["Castres","Mazamet","Labruguière","Soual"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"17:00"}]}</script>
 </head>
-
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
+<p class="demo">Site de démonstration, institut fictif</p>
+<a class="saut" href="#soins">Aller aux soins et tarifs</a>
+<header class="tete">
+  <a class="marque" href="#haut">Atelier Nacre</a>
+  <nav class="nav" aria-label="Sections"><a href="#soins">Soins et tarifs</a><a href="#claire">L’institut</a><a href="#cadeau">Bon cadeau</a><a href="#venir">Horaires</a><a href="tel:+33536491840">05 36 49 18 40</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#soins">Soins et tarifs</a><a href="#claire">L’institut</a><a href="#cadeau">Bon cadeau</a><a href="#venir">Horaires</a><a href="#rendez-vous">Demander un rendez-vous</a></nav></details>
+</header>
 
-  <!-- PRÉCHARGEUR -->
-  <div class="preloader" aria-hidden="true">
-    <svg class="preloader__word" viewBox="0 0 620 120" role="presentation">
-      <text x="50%" y="78" text-anchor="middle">Atelier Nacre</text>
+<main id="haut">
+  <!-- Accueil : le vernis choisi colore les ongles de la photo et tout le site -->
+  <section class="accueil">
+    <h1><small>Institut de beauté à Castres<br>Ongles, visage, cils, massages, épilation</small> Quelle couleur, aujourd’hui&nbsp;?</h1>
+    <svg class="main" viewBox="60 440 760 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une main posée sur un tissu doux, les ongles vernis dans la couleur choisie">
+      <image href="images/main.webp" width="900" height="1200"/>
+      <mask id="masque" style="mask-type:alpha"><image href="images/ongles.webp" x="130" y="540" width="650" height="390"/></mask><rect class="teinte" x="130" y="540" width="650" height="390" mask="url(#masque)"/><image href="images/reflets.webp" x="130" y="540" width="650" height="390"/>
     </svg>
-  </div>
+    <fieldset class="nuancier"><legend>Nuancier : choisissez un vernis</legend><div class="rangee"><label class="vernis" style="--k:#f0b7b9"><input type="radio" name="teinte" value="rose" data-nom="Rose nacre" data-mot="Le classique, qui va avec tout."><span class="ongle"></span><span class="v-nom">Rose nacre</span></label><label class="vernis" style="--k:#c8172f"><input type="radio" name="teinte" value="goya" data-nom="Rouge Goya" data-mot="Comme le musée Goya, à Castres." checked><span class="ongle"></span><span class="v-nom">Rouge Goya</span></label><label class="vernis" style="--k:#7fa6d6"><input type="radio" name="teinte" value="pastel" data-nom="Pastel du Tarn" data-mot="Le bleu de la plante qui a enrichi le pays."><span class="ongle"></span><span class="v-nom">Pastel du Tarn</span></label><label class="vernis" style="--k:#1f6b5c"><input type="radio" name="teinte" value="agout" data-nom="Vert Agout" data-mot="La rivière, sous les maisons de Castres."><span class="ongle"></span><span class="v-nom">Vert Agout</span></label><label class="vernis" style="--k:#9b9ca3"><input type="radio" name="teinte" value="sidobre" data-nom="Gris Sidobre" data-mot="Le granit d’à côté, en plus doux."><span class="ongle"></span><span class="v-nom">Gris Sidobre</span></label><label class="vernis" style="--k:#7a4aa0"><input type="radio" name="teinte" value="violette" data-nom="Violette" data-mot="La fleur de Toulouse, en version vernis."><span class="ongle"></span><span class="v-nom">Violette</span></label></div><p class="mot" id="mot" aria-live="polite">Touchez un vernis pour l’essayer.</p></fieldset>
+    <div class="a-bas"><a class="bouton" href="#rendez-vous">Demander un rendez-vous</a><p class="statut" id="statut">Du mardi au samedi, sur rendez-vous</p></div>
+  </section>
 
-  <!-- ===================== HEADER ===================== -->
-  <header class="header" data-header>
-    <div class="header__inner">
-      <a class="logo" href="index.html" aria-label="Atelier Nacre, retour à l'accueil">Atelier <em>Nacre</em></a>
-      <nav class="nav" aria-label="Navigation principale">
-        <ul class="nav__list">
-          <li><a href="soins.html">Soins &amp; tarifs</a></li>
-          <li><a href="institut.html">L'institut</a></li>
-          <li><a href="index.html#cadeau">Bon cadeau</a></li>
-          <li><a href="rendez-vous.html">Rendez-vous</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--line header__cta" href="rendez-vous.html"><span>Prendre rendez-vous</span></a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
-        <span class="burger__label">Menu</span>
-        <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
-      </button>
+  <section class="aussi" aria-labelledby="t-aussi">
+    <img class="ph-1" src="images/soin-visage.webp" width="900" height="1200" loading="lazy" alt="Un masque à l’argile posé au pinceau sur le visage d’une cliente">
+    <div class="aussi-txt"><h2 id="t-aussi">Il n’y a pas que les ongles.</h2>
+      <p>On vient aussi pour souffler une heure, ou pour des cils qui tiennent sans mascara.</p>
+      <ul><li><a href="#f-visage" data-famille="visage">Visage <span>dès 35 €</span></a></li><li><a href="#f-regard" data-famille="regard">Cils et sourcils <span>dès 15 €</span></a></li><li><a href="#f-massages" data-famille="massages">Massages <span>dès 38 €</span></a></li><li><a href="#f-epilation" data-famille="epilation">Épilation <span>dès 8 €</span></a></li><li><a href="#f-corps" data-famille="corps">Corps <span>dès 35 €</span></a></li></ul></div>
+    <img class="ph-2" src="images/soin-massages.webp" width="900" height="1200" loading="lazy" alt="Deux mains massent un dos avec de l’huile">
+  </section>
+
+  <!-- Toute la carte est dans la page ; le script ne montre que la durée ou la famille choisie -->
+  <section class="soins" id="soins" aria-labelledby="t-soins">
+    <div class="s-choix"><h2 id="t-soins">Vous avez combien de temps&nbsp;?</h2>
+      <div class="temps" id="temps" role="group" aria-label="Durée du soin" hidden><button type="button" data-t="20">20 min ou moins</button><button type="button" data-t="30">30 à 35 min</button><button type="button" data-t="45">45 à 50 min</button><button type="button" data-t="60">1 heure</button><button type="button" data-t="75">Plus d’une heure</button><button type="button" data-t="">Toute la carte</button></div>
+      <div class="par-famille" id="par-famille" hidden><label for="famille">Ou cherchez par famille</label><select id="famille"><option value="">Toutes les familles</option><option value="visage">Visage</option><option value="regard">Cils et sourcils</option><option value="mains">Ongles, mains et pieds</option><option value="massages">Massages</option><option value="epilation">Épilation</option><option value="corps">Corps</option></select></div>
     </div>
-  </header>
-
-  <!-- MENU MOBILE PLEIN ÉCRAN -->
-  <div class="menu" id="menu" data-menu hidden>
-    <nav aria-label="Menu mobile">
-      <ol class="menu__list">
-        <li style="--i:0"><a href="index.html" aria-current="page"><span>01</span>Accueil</a></li>
-        <li style="--i:1"><a href="soins.html"><span>02</span>Soins &amp; tarifs</a></li>
-        <li style="--i:2"><a href="institut.html"><span>03</span>L'institut</a></li>
-        <li style="--i:3"><a href="index.html#cadeau"><span>04</span>Bon cadeau</a></li>
-        <li style="--i:4"><a href="rendez-vous.html"><span>05</span>Rendez-vous</a></li>
-      </ol>
-    </nav>
-    <div class="menu__foot">
-      <a href="tel:+33563000000">05 63 00 00 00</a>
-      <p>12 rue Fictive, 81100 Castres<br>Du mardi au samedi, sur rendez-vous</p>
+    <div class="s-liste"><p class="s-etat" id="etat" aria-live="polite">Tous nos soins, prix TTC. Durées accueil compris.</p>
+      <section class="famille" id="f-visage" data-f="visage"><h3>Visage</h3><p class="f-note">Produits sans parfum ajouté. Chaque soin commence par un regard sur votre peau, à la loupe.</p><ul><li data-t="30"><div class="l-nom"><h4>Soin éclat express</h4><p>Nettoyage, gommage, masque, crème. Parfait la veille d’un mariage.</p></div><span class="l-min">30 min</span><b class="l-prix">35 €</b><a class="l-go" href="#rendez-vous" data-soin="Soin éclat express" aria-label="Demander : Soin éclat express">Demander</a></li><li data-t="45"><div class="l-nom"><h4>Nettoyage de peau</h4><p>Vapeur, extraction à la main, masque à l’argile verte.</p></div><span class="l-min">50 min</span><b class="l-prix">55 €</b><a class="l-go" href="#rendez-vous" data-soin="Nettoyage de peau" aria-label="Demander : Nettoyage de peau">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Soin hydratation</h4><p>Sérum, modelage et masque crème, pour les peaux qui tiraillent.</p></div><span class="l-min">1 h</span><b class="l-prix">65 €</b><a class="l-go" href="#rendez-vous" data-soin="Soin hydratation" aria-label="Demander : Soin hydratation">Demander</a></li><li data-t="75"><div class="l-nom"><h4>Soin signature Nacre</h4><p>Double nettoyage, modelage du visage et du crâne, masque alginate.</p></div><span class="l-min">1 h 15</span><b class="l-prix">82 €</b><a class="l-go" href="#rendez-vous" data-soin="Soin signature Nacre" aria-label="Demander : Soin signature Nacre">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Cure de 4 soins hydratation</h4><p>Quatre séances d’une heure, une toutes les trois semaines.</p></div><span class="l-min">4 fois 1 h</span><b class="l-prix">235 €</b><a class="l-go" href="#rendez-vous" data-soin="Cure de 4 soins hydratation" aria-label="Demander : Cure de 4 soins hydratation">Demander</a></li></ul></section>
+      <section class="famille" id="f-regard" data-f="regard"><h3>Cils et sourcils</h3><p class="f-note">Test de tolérance offert, 48 heures avant un premier rehaussement ou brow lift.</p><ul><li data-t="20"><div class="l-nom"><h4>Ligne des sourcils</h4><p>Pince et cire, selon la forme du visage.</p></div><span class="l-min">20 min</span><b class="l-prix">15 €</b><a class="l-go" href="#rendez-vous" data-soin="Ligne des sourcils" aria-label="Demander : Ligne des sourcils">Demander</a></li><li data-t="20"><div class="l-nom"><h4>Teinture des cils</h4><p>Noir ou brun profond.</p></div><span class="l-min">20 min</span><b class="l-prix">18 €</b><a class="l-go" href="#rendez-vous" data-soin="Teinture des cils" aria-label="Demander : Teinture des cils">Demander</a></li><li data-t="45"><div class="l-nom"><h4>Brow lift et ligne des sourcils</h4><p>Sourcils disciplinés pendant six semaines environ.</p></div><span class="l-min">45 min</span><b class="l-prix">55 €</b><a class="l-go" href="#rendez-vous" data-soin="Brow lift et ligne des sourcils" aria-label="Demander : Brow lift et ligne des sourcils">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Rehaussement et teinture des cils</h4><p>Tient de six à huit semaines, sans mascara.</p></div><span class="l-min">1 h</span><b class="l-prix">65 €</b><a class="l-go" href="#rendez-vous" data-soin="Rehaussement et teinture des cils" aria-label="Demander : Rehaussement et teinture des cils">Demander</a></li><li data-t="75"><div class="l-nom"><h4>Cils et sourcils ensemble</h4><p>Le rehaussement et le brow lift dans la même séance.</p></div><span class="l-min">1 h 30</span><b class="l-prix">110 €</b><a class="l-go" href="#rendez-vous" data-soin="Cils et sourcils ensemble" aria-label="Demander : Cils et sourcils ensemble">Demander</a></li></ul></section>
+      <section class="famille" id="f-mains" data-f="mains"><h3>Ongles, mains et pieds</h3><p class="f-note">Le matériel est stérilisé après chaque cliente.</p><ul><li data-t="20"><div class="l-nom"><h4>Dépose et soin des ongles</h4><p>On retire l’ancien vernis sans abîmer l’ongle.</p></div><span class="l-min">20 min</span><b class="l-prix">15 €</b><a class="l-go" href="#rendez-vous" data-soin="Dépose et soin des ongles" aria-label="Demander : Dépose et soin des ongles">Demander</a></li><li data-t="30"><div class="l-nom"><h4>Manucure sans vernis</h4><p>Limage, cuticules, gommage, modelage des mains.</p></div><span class="l-min">30 min</span><b class="l-prix">28 €</b><a class="l-go" href="#rendez-vous" data-soin="Manucure sans vernis" aria-label="Demander : Manucure sans vernis">Demander</a></li><li data-t="45"><div class="l-nom"><h4>Pose de semi-permanent</h4><p>Tient deux à trois semaines. Couleur unie ou french.</p></div><span class="l-min">45 min</span><b class="l-prix">35 €</b><a class="l-go" href="#rendez-vous" data-soin="Pose de semi-permanent" aria-label="Demander : Pose de semi-permanent">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Dépose et nouvelle pose</h4><p>Pour changer de couleur dans le même rendez-vous.</p></div><span class="l-min">1 h</span><b class="l-prix">42 €</b><a class="l-go" href="#rendez-vous" data-soin="Dépose et nouvelle pose" aria-label="Demander : Dépose et nouvelle pose">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Beauté des pieds et semi-permanent</h4><p>Bain, râpe, cuticules, gommage et couleur.</p></div><span class="l-min">1 h</span><b class="l-prix">45 €</b><a class="l-go" href="#rendez-vous" data-soin="Beauté des pieds et semi-permanent" aria-label="Demander : Beauté des pieds et semi-permanent">Demander</a></li></ul></section>
+      <section class="famille" id="f-massages" data-f="massages"><h3>Massages</h3><p class="f-note">Des massages de bien-être, sans visée médicale. Huile neutre ou parfumée, au choix.</p><ul><li data-t="30"><div class="l-nom"><h4>Dos, nuque et épaules</h4><p>Après la voiture ou une semaine d’écran.</p></div><span class="l-min">30 min</span><b class="l-prix">38 €</b><a class="l-go" href="#rendez-vous" data-soin="Dos, nuque et épaules" aria-label="Demander : Dos, nuque et épaules">Demander</a></li><li data-t="45"><div class="l-nom"><h4>Kobido, massage japonais du visage</h4><p>Des gestes rapides, puis très lents.</p></div><span class="l-min">45 min</span><b class="l-prix">60 €</b><a class="l-go" href="#rendez-vous" data-soin="Kobido, massage japonais du visage" aria-label="Demander : Kobido, massage japonais du visage">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Massage californien</h4><p>De longs mouvements lents, sur tout le corps.</p></div><span class="l-min">1 h</span><b class="l-prix">65 €</b><a class="l-go" href="#rendez-vous" data-soin="Massage californien" aria-label="Demander : Massage californien">Demander</a></li><li data-t="75"><div class="l-nom"><h4>Massage aux pierres chaudes</h4><p>Des pierres de basalte tièdes, posées puis glissées.</p></div><span class="l-min">1 h 15</span><b class="l-prix">80 €</b><a class="l-go" href="#rendez-vous" data-soin="Massage aux pierres chaudes" aria-label="Demander : Massage aux pierres chaudes">Demander</a></li></ul></section>
+      <section class="famille" id="f-epilation" data-f="epilation"><h3>Épilation</h3><p class="f-note">Cire tiède aux résines de pin. Spatule à usage unique.</p><ul><li data-t="20"><div class="l-nom"><h4>Lèvre ou menton</h4></div><span class="l-min">10 min</span><b class="l-prix">8 €</b><a class="l-go" href="#rendez-vous" data-soin="Lèvre ou menton" aria-label="Demander : Lèvre ou menton">Demander</a></li><li data-t="20"><div class="l-nom"><h4>Sourcils à la cire</h4></div><span class="l-min">15 min</span><b class="l-prix">12 €</b><a class="l-go" href="#rendez-vous" data-soin="Sourcils à la cire" aria-label="Demander : Sourcils à la cire">Demander</a></li><li data-t="20"><div class="l-nom"><h4>Aisselles</h4></div><span class="l-min">15 min</span><b class="l-prix">12 €</b><a class="l-go" href="#rendez-vous" data-soin="Aisselles" aria-label="Demander : Aisselles">Demander</a></li><li data-t="20"><div class="l-nom"><h4>Maillot classique</h4></div><span class="l-min">15 min</span><b class="l-prix">15 €</b><a class="l-go" href="#rendez-vous" data-soin="Maillot classique" aria-label="Demander : Maillot classique">Demander</a></li><li data-t="20"><div class="l-nom"><h4>Maillot échancré</h4></div><span class="l-min">20 min</span><b class="l-prix">20 €</b><a class="l-go" href="#rendez-vous" data-soin="Maillot échancré" aria-label="Demander : Maillot échancré">Demander</a></li><li data-t="20"><div class="l-nom"><h4>Demi-jambes</h4></div><span class="l-min">20 min</span><b class="l-prix">20 €</b><a class="l-go" href="#rendez-vous" data-soin="Demi-jambes" aria-label="Demander : Demi-jambes">Demander</a></li><li data-t="30"><div class="l-nom"><h4>Maillot intégral</h4></div><span class="l-min">30 min</span><b class="l-prix">32 €</b><a class="l-go" href="#rendez-vous" data-soin="Maillot intégral" aria-label="Demander : Maillot intégral">Demander</a></li><li data-t="30"><div class="l-nom"><h4>Jambes entières</h4></div><span class="l-min">35 min</span><b class="l-prix">30 €</b><a class="l-go" href="#rendez-vous" data-soin="Jambes entières" aria-label="Demander : Jambes entières">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Jambes, maillot et aisselles</h4><p>Maillot classique compris, échancré + 5 €.</p></div><span class="l-min">1 h</span><b class="l-prix">55 €</b><a class="l-go" href="#rendez-vous" data-soin="Jambes, maillot et aisselles" aria-label="Demander : Jambes, maillot et aisselles">Demander</a></li></ul></section>
+      <section class="famille" id="f-corps" data-f="corps"><h3>Corps</h3><p class="f-note">Une douche vous attend après le gommage.</p><ul><li data-t="30"><div class="l-nom"><h4>Gommage au sel et huile d’amande</h4></div><span class="l-min">30 min</span><b class="l-prix">35 €</b><a class="l-go" href="#rendez-vous" data-soin="Gommage au sel et huile d’amande" aria-label="Demander : Gommage au sel et huile d’amande">Demander</a></li><li data-t="45"><div class="l-nom"><h4>Jambes légères</h4><p>Gel frais, gestes doux des chevilles vers les cuisses.</p></div><span class="l-min">45 min</span><b class="l-prix">48 €</b><a class="l-go" href="#rendez-vous" data-soin="Jambes légères" aria-label="Demander : Jambes légères">Demander</a></li><li data-t="60"><div class="l-nom"><h4>Gommage et enveloppement à l’argile</h4><p>Temps de pose sous une couverture chauffante.</p></div><span class="l-min">1 h</span><b class="l-prix">62 €</b><a class="l-go" href="#rendez-vous" data-soin="Gommage et enveloppement à l’argile" aria-label="Demander : Gommage et enveloppement à l’argile">Demander</a></li></ul></section>
     </div>
-  </div>
+  </section>
 
-  <main id="contenu">
+  <section class="claire" id="claire" aria-labelledby="t-claire">
+    <figure><img src="images/mains-claire.webp" width="900" height="1290" loading="lazy" alt="Deux mains massent l’avant-bras d’une cliente"><figcaption>Photo d’illustration</figcaption></figure>
+    <div class="c-txt"><h2 id="t-claire">Une seule cliente à la fois</h2>
+      <p>Claire Fabre a appris le métier dans un spa d’hôtel à Toulouse. En 2021, elle a ouvert l’Atelier à Castres pour travailler autrement : personne n’attend derrière la porte, et on ne vous vend pas trois crèmes à la sortie.</p>
+      <h3>Une heure avec Claire, minute par minute</h3>
+      <ol class="heure"><li style="--m:5"><b>5 min</b><span>Une tisane, et le téléphone reste dans le sac.</span></li><li style="--m:10"><b>10 min</b><span>Elle regarde votre peau et pose quelques questions.</span></li><li style="--m:40"><b>40 min</b><span>Le soin, sur une table chauffée. Avec ou sans musique, c’est vous qui dites.</span></li><li style="--m:5"><b>5 min</b><span>Quoi faire, et quoi éviter, pendant 48 heures.</span></li></ol>
+      <p class="petit">CAP et brevet professionnel d’esthétique, formée aux cils et au brow lift en 2019.</p></div>
+    <img class="cabine" src="images/cabine-1.webp" width="1200" height="1720" loading="lazy" alt="Une cabine de soin habillée de bois, avec une table et une grande fenêtre">
+  </section>
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__grid">
-        <p class="eyebrow hero__eyebrow">Institut de beauté — Castres, Tarn</p>
+  <section class="cadeau" id="cadeau" aria-labelledby="t-cadeau">
+    <div><h2 id="t-cadeau">Offrir une heure à quelqu’un</h2>
+      <p>Un soin précis ou le montant de votre choix, à partir de 30 €. Le bon est valable un an.</p>
+      <p>Appelez pour le commander : il vous attend à l’institut, ou part par e-mail avec votre message.</p>
+      <a class="bouton" href="tel:+33536491840">Commander au 05 36 49 18 40</a></div>
+    <div class="bon" aria-hidden="true"><div><strong>Bon pour une heure, rien que pour toi</strong><p>Pour <i>Maman</i></p><p>De la part de <i>Julie</i></p><span>Atelier Nacre, Castres. Valable un an.</span></div></div>
+  </section>
 
-        <h1 class="hero__title" id="hero-title" data-split data-anim>
-          <span class="sr-only">Atelier Nacre, institut de beauté à Castres : </span>
-          <span class="line"><span>Le soin,</span></span>
-          <span class="line"><span>sans <em>hâte.</em></span></span>
-        </h1>
-
-        <div class="hero__text">
-          <p>Visage, regard, mains et corps. Un institut de quartier où l'on prend une heure pour vous, pas vingt minutes entre deux clientes.</p>
-          <a class="btn btn--fill" href="rendez-vous.html"><span>Prendre rendez-vous</span></a>
-          <a class="link-arrow" href="soins.html">Voir la carte des soins</a>
-        </div>
-
-        <figure class="hero__media" data-reveal-media>
-          <div class="media media--tall">
-            <img class="media__inner" src="images/cabine-1.webp" alt="Cabine de soin éclairée par une grande fenêtre, table recouverte d'un linge rosé" width="1200" height="1720" loading="eager" fetchpriority="high" decoding="async">
-          </div>
-          <figcaption class="caption">Cabine n°1 — lumière du matin</figcaption>
-        </figure>
-
-        <figure class="hero__media-small" data-reveal-media>
-          <div class="media media--square">
-            <img class="media__inner" src="images/huile.webp" alt="Goutte d'huile ambrée versée d'un compte-gouttes dans le creux de la main" width="1000" height="1000" loading="lazy" decoding="async">
-          </div>
-        </figure>
-
-        <p class="hero__legend">
-          <span>12 rue Fictive, Castres</span>
-          <span>Sur rendez-vous · mardi → samedi</span>
-        </p>
-      </div>
-    </section>
-
-    <!-- BANDEAU DÉFILANT -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Soin visage</span><i class="orn"></i><span>Rehaussement de cils</span><i class="orn"></i><span>Brow lift</span><i class="orn"></i><span>Semi-permanent</span><i class="orn"></i><span>Massage aux pierres chaudes</span><i class="orn"></i><span>Épilation</span><i class="orn"></i><span>Gommage corps</span><i class="orn"></i>
-        <span>Soin visage</span><i class="orn"></i><span>Rehaussement de cils</span><i class="orn"></i><span>Brow lift</span><i class="orn"></i><span>Semi-permanent</span><i class="orn"></i><span>Massage aux pierres chaudes</span><i class="orn"></i><span>Épilation</span><i class="orn"></i><span>Gommage corps</span><i class="orn"></i>
-      </div>
+  <section class="rdv" id="rendez-vous" aria-labelledby="t-rdv">
+    <div class="r-form"><h2 id="t-rdv">Demander un rendez-vous</h2>
+      <p>Claire vous rappelle dans la journée pour fixer l’heure, du mardi au samedi.</p>
+      <form id="form" novalidate>
+        <p class="recap" id="ligne-vernis" hidden><span class="pastille" aria-hidden="true"></span>Votre vernis : <output id="recap">Rouge Goya</output></p>
+        <input type="hidden" name="vernis" id="champ-vernis" value="Rouge Goya" disabled>
+        <label for="soin">Soin souhaité</label><select id="soin" name="soin" required><option value="">Choisir un soin</option><option>Conseillez-moi</option><optgroup label="Visage"><option value="Soin éclat express">Soin éclat express, 35 €</option><option value="Nettoyage de peau">Nettoyage de peau, 55 €</option><option value="Soin hydratation">Soin hydratation, 65 €</option><option value="Soin signature Nacre">Soin signature Nacre, 82 €</option><option value="Cure de 4 soins hydratation">Cure de 4 soins hydratation, 235 €</option></optgroup><optgroup label="Cils et sourcils"><option value="Ligne des sourcils">Ligne des sourcils, 15 €</option><option value="Teinture des cils">Teinture des cils, 18 €</option><option value="Brow lift et ligne des sourcils">Brow lift et ligne des sourcils, 55 €</option><option value="Rehaussement et teinture des cils">Rehaussement et teinture des cils, 65 €</option><option value="Cils et sourcils ensemble">Cils et sourcils ensemble, 110 €</option></optgroup><optgroup label="Ongles, mains et pieds"><option value="Dépose et soin des ongles">Dépose et soin des ongles, 15 €</option><option value="Manucure sans vernis">Manucure sans vernis, 28 €</option><option value="Pose de semi-permanent">Pose de semi-permanent, 35 €</option><option value="Dépose et nouvelle pose">Dépose et nouvelle pose, 42 €</option><option value="Beauté des pieds et semi-permanent">Beauté des pieds et semi-permanent, 45 €</option></optgroup><optgroup label="Massages"><option value="Dos, nuque et épaules">Dos, nuque et épaules, 38 €</option><option value="Kobido, massage japonais du visage">Kobido, massage japonais du visage, 60 €</option><option value="Massage californien">Massage californien, 65 €</option><option value="Massage aux pierres chaudes">Massage aux pierres chaudes, 80 €</option></optgroup><optgroup label="Épilation"><option value="Lèvre ou menton">Lèvre ou menton, 8 €</option><option value="Sourcils à la cire">Sourcils à la cire, 12 €</option><option value="Aisselles">Aisselles, 12 €</option><option value="Maillot classique">Maillot classique, 15 €</option><option value="Maillot échancré">Maillot échancré, 20 €</option><option value="Demi-jambes">Demi-jambes, 20 €</option><option value="Maillot intégral">Maillot intégral, 32 €</option><option value="Jambes entières">Jambes entières, 30 €</option><option value="Jambes, maillot et aisselles">Jambes, maillot et aisselles, 55 €</option></optgroup><optgroup label="Corps"><option value="Gommage au sel et huile d’amande">Gommage au sel et huile d’amande, 35 €</option><option value="Jambes légères">Jambes légères, 48 €</option><option value="Gommage et enveloppement à l’argile">Gommage et enveloppement à l’argile, 62 €</option></optgroup></select>
+        <label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required>
+        <label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+        <label for="moment">Moment qui vous arrange</label><select id="moment" name="moment"><option>Peu importe</option><option>En semaine, le matin</option><option>En semaine, entre 12 h et 14 h</option><option>En semaine, après 17 h</option><option>Le samedi</option></select>
+        <button class="bouton" type="submit">Envoyer ma demande</button>
+        <p class="retour" id="retour" role="status"></p>
+        <p class="petit">Vos coordonnées servent seulement à vous rappeler. <a href="mentions-legales.html#donnees">Vos données</a></p>
+      </form></div>
+    <div class="r-infos" id="venir"><h2>Horaires et accès</h2>
+      <a class="gros-tel" href="tel:+33536491840">05 36 49 18 40</a>
+      <table><caption class="cache">Horaires d’ouverture</caption><tbody><tr data-j="2 3 4 5"><th scope="row">Mardi au vendredi</th><td>9 h 30 à 19 h</td></tr><tr data-j="6"><th scope="row">Samedi</th><td>9 h à 17 h</td></tr><tr data-j="0 1"><th scope="row">Dimanche, lundi</th><td>fermé</td></tr></tbody></table>
+      <p><strong>1, rue de l’Exemple, 81100 Castres</strong><br>Adresse fictive, imaginée dans le centre, à côté de la place Jean-Jaurès. De plain-pied.</p><p>En voiture, visez un parking du centre et gardez cinq minutes pour finir à pied.</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=place+Jean+Jaur%C3%A8s+81100+Castres" rel="noopener">Itinéraire vers la place Jean-Jaurès</a></p>
+      <h3>Avant de venir</h3>
+      <details><summary>Et si je dois annuler&nbsp;?</summary><p>Prévenez par téléphone jusqu’à 48 heures avant, c’est sans frais. Au deuxième oubli, la moitié du soin est due.</p></details>
+      <details><summary>Je suis enceinte, ou sous traitement</summary><p>Dites-le en appelant. Certains soins se reportent, d’autres s’adaptent. En cas de doute, demandez d’abord à votre médecin.</p></details>
+      <details><summary>Comment régler&nbsp;?</summary><p>Par carte, en espèces ou par chèque, sur place après le soin.</p></details>
+      <details><summary>À quelle heure arriver&nbsp;?</summary><p>À l’heure du rendez-vous. La durée affichée comprend l’accueil, le soin et les conseils.</p></details>
     </div>
+  </section>
+</main>
 
-    <!-- ===================== 01 MANIFESTE ===================== -->
-    <section class="section manifeste" aria-labelledby="manifeste-title">
-      <header class="section__head">
-        <span class="section__num">01</span>
-        <h2 class="eyebrow" id="manifeste-title">Manifeste</h2>
-      </header>
-
-      <blockquote class="manifeste__quote">
-        <p data-split data-anim>
-          <span class="line"><span>Ici, on ne promet pas</span></span>
-          <span class="line"><span>de <em>miracle.</em> On regarde</span></span>
-          <span class="line"><span>votre peau, on vous écoute,</span></span>
-          <span class="line"><span>et on fait le geste juste.</span></span>
-        </p>
-      </blockquote>
-
-      <div class="manifeste__side">
-        <p>Une seule praticienne, deux cabines, des produits choisis pour leur formule plutôt que pour leur flacon. Pas de forfait imposé, pas de vente forcée en fin de soin.</p>
-        <p class="signature">Claire Fabre, fondatrice</p>
-      </div>
-    </section>
-
-    <!-- ===================== 02 LES SOINS ===================== -->
-    <section class="section soins" id="soins" aria-labelledby="soins-title">
-      <header class="section__head section__head--wide">
-        <span class="section__num">02</span>
-        <p class="eyebrow">Les soins</p>
-        <h2 class="title" id="soins-title" data-split>
-          <span class="line"><span>Six familles de soins,</span></span>
-          <span class="line"><span><em>un seul</em> niveau d'exigence.</span></span>
-        </h2>
-      </header>
-
-      <ol class="soins__list" data-soins>
-        <li class="soin" data-ph="1" data-img="images/soin-visage.webp">
-          <h3 class="soin__h">
-            <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-visage">
-              <span class="soin__num">01</span>
-              <span class="soin__name">Le visage</span>
-              <span class="soin__desc">Nettoyage, hydratation, éclat, soins signature</span>
-              <span class="soin__meta">30 → 75 min</span>
-              <span class="soin__price">dès 35 €</span>
-              <span class="soin__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="soin__body" id="soin-visage" hidden>
-            <ul class="soin__items">
-              <li><span>Soin éclat express</span><span>30 min</span><span>35 €</span></li>
-              <li><span>Nettoyage de peau en profondeur</span><span>50 min</span><span>55 €</span></li>
-              <li><span>Soin hydratation intense</span><span>60 min</span><span>65 €</span></li>
-              <li><span>Soin signature Nacre (modelage + masque alginate)</span><span>75 min</span><span>82 €</span></li>
-            </ul>
-            <a class="link-arrow" href="soins.html#visage">Toute la carte visage</a>
-          </div>
-        </li>
-
-        <li class="soin" data-ph="3" data-img="images/soin-regard.webp">
-          <h3 class="soin__h">
-            <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-regard">
-              <span class="soin__num">02</span>
-              <span class="soin__name">Le regard</span>
-              <span class="soin__desc">Rehaussement de cils, brow lift, teinture</span>
-              <span class="soin__meta">20 → 90 min</span>
-              <span class="soin__price">dès 15 €</span>
-              <span class="soin__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="soin__body" id="soin-regard" hidden>
-            <ul class="soin__items">
-              <li><span>Rehaussement de cils + teinture</span><span>60 min</span><span>65 €</span></li>
-              <li><span>Brow lift + restructuration</span><span>45 min</span><span>55 €</span></li>
-              <li><span>Duo cils + sourcils</span><span>90 min</span><span>110 €</span></li>
-              <li><span>Restructuration des sourcils</span><span>20 min</span><span>15 €</span></li>
-            </ul>
-            <p class="soin__note">Test de tolérance 48 h avant le premier rehaussement ou brow lift.</p>
-            <a class="link-arrow" href="soins.html#regard">Toute la carte regard</a>
-          </div>
-        </li>
-
-        <li class="soin" data-ph="4" data-img="images/soin-epilation.webp">
-          <h3 class="soin__h">
-            <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-epilation">
-              <span class="soin__num">03</span>
-              <span class="soin__name">L'épilation</span>
-              <span class="soin__desc">Cire tiède aux résines de pin, cire orientale</span>
-              <span class="soin__meta">10 → 60 min</span>
-              <span class="soin__price">dès 8 €</span>
-              <span class="soin__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="soin__body" id="soin-epilation" hidden>
-            <ul class="soin__items">
-              <li><span>Sourcils</span><span>15 min</span><span>12 €</span></li>
-              <li><span>Demi-jambes</span><span>20 min</span><span>20 €</span></li>
-              <li><span>Maillot intégral</span><span>30 min</span><span>32 €</span></li>
-              <li><span>Forfait jambes + maillot + aisselles</span><span>60 min</span><span>55 €</span></li>
-            </ul>
-            <a class="link-arrow" href="soins.html#epilation">Toute la carte épilation</a>
-          </div>
-        </li>
-
-        <li class="soin" data-ph="2" data-img="images/soin-mains.webp">
-          <h3 class="soin__h">
-            <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-mains">
-              <span class="soin__num">04</span>
-              <span class="soin__name">Mains &amp; pieds</span>
-              <span class="soin__desc">Manucure, semi-permanent, beauté des pieds</span>
-              <span class="soin__meta">15 → 60 min</span>
-              <span class="soin__price">dès 15 €</span>
-              <span class="soin__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="soin__body" id="soin-mains" hidden>
-            <ul class="soin__items">
-              <li><span>Manucure soin (sans vernis)</span><span>30 min</span><span>28 €</span></li>
-              <li><span>Pose de vernis semi-permanent</span><span>45 min</span><span>35 €</span></li>
-              <li><span>Dépose + repose semi-permanent</span><span>60 min</span><span>42 €</span></li>
-              <li><span>Beauté des pieds + semi-permanent</span><span>60 min</span><span>45 €</span></li>
-            </ul>
-            <a class="link-arrow" href="soins.html#mains">Toute la carte mains &amp; pieds</a>
-          </div>
-        </li>
-
-        <li class="soin" data-ph="5" data-img="images/soin-massages.webp">
-          <h3 class="soin__h">
-            <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-massages">
-              <span class="soin__num">05</span>
-              <span class="soin__name">Les massages</span>
-              <span class="soin__desc">Californien, pierres chaudes, kobido visage</span>
-              <span class="soin__meta">30 → 75 min</span>
-              <span class="soin__price">dès 38 €</span>
-              <span class="soin__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="soin__body" id="soin-massages" hidden>
-            <ul class="soin__items">
-              <li><span>Dos, nuque &amp; épaules</span><span>30 min</span><span>38 €</span></li>
-              <li><span>Kobido, massage japonais du visage</span><span>45 min</span><span>60 €</span></li>
-              <li><span>Massage californien</span><span>60 min</span><span>65 €</span></li>
-              <li><span>Massage aux pierres chaudes</span><span>75 min</span><span>80 €</span></li>
-            </ul>
-            <a class="link-arrow" href="soins.html#massages">Toute la carte massages</a>
-          </div>
-        </li>
-
-        <li class="soin" data-ph="6" data-img="images/soin-corps.webp">
-          <h3 class="soin__h">
-            <button class="soin__head" type="button" aria-expanded="false" aria-controls="soin-corps">
-              <span class="soin__num">06</span>
-              <span class="soin__name">Le corps</span>
-              <span class="soin__desc">Gommage, enveloppement, jambes légères</span>
-              <span class="soin__meta">30 → 60 min</span>
-              <span class="soin__price">dès 35 €</span>
-              <span class="soin__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="soin__body" id="soin-corps" hidden>
-            <ul class="soin__items">
-              <li><span>Gommage au sel et huile d'amande</span><span>30 min</span><span>35 €</span></li>
-              <li><span>Soin jambes légères</span><span>45 min</span><span>48 €</span></li>
-              <li><span>Gommage + enveloppement à l'argile</span><span>60 min</span><span>62 €</span></li>
-            </ul>
-            <a class="link-arrow" href="soins.html#corps">Toute la carte corps</a>
-          </div>
-        </li>
-      </ol>
-
-      <div class="soins__foot">
-        <a class="btn btn--line" href="soins.html"><span>Carte complète &amp; tarifs</span></a>
-      </div>
-    </section>
-
-    <!-- Image qui suit le curseur (desktop) -->
-    <div class="cursor-media" aria-hidden="true" data-cursor-media><div class="cursor-media__inner ph"></div></div>
-
-    <!-- ===================== 03 TÉMOIGNAGES ===================== -->
-    <section class="temoignages" aria-labelledby="avis-title">
-      <header class="section__head section__head--inline">
-        <span class="section__num">03</span>
-        <h2 class="eyebrow" id="avis-title">Elles en parlent</h2>
-        <p class="demo-note">Avis d'exemple — maquette</p>
-      </header>
-
-      <div class="avis" tabindex="0" aria-label="Témoignages de clientes, défilement automatique lent">
-        <div class="avis__track">
-          <figure class="quote">
-            <blockquote><p>« Premier rehaussement de cils de ma vie, et elle a pris le temps de m'expliquer chaque étape. Tenue six semaines. »</p></blockquote>
-            <figcaption>Laura, 34 ans — Castres</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote><p>« Le massage aux pierres chaudes un samedi matin. Je suis ressortie <em>une autre personne.</em> »</p></blockquote>
-            <figcaption>Nadia, 47 ans — Labruguière</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote><p>« Enfin une esthéticienne qui ne me vend pas trois crèmes à la sortie. Ma peau va mieux, mon portefeuille aussi. »</p></blockquote>
-            <figcaption>Sophie, 52 ans — Mazamet</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote><p>« Mon semi-permanent tient trois semaines sans un éclat. Et l'endroit est <em>vraiment</em> calme. »</p></blockquote>
-            <figcaption>Inès, 28 ans — Soual</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 04 BON CADEAU ===================== -->
-    <section class="cadeau" id="cadeau" aria-labelledby="cadeau-title">
-      <div class="cadeau__grid">
-        <div class="cadeau__text">
-          <span class="section__num">04</span>
-          <p class="eyebrow">Bon cadeau</p>
-          <h2 class="title" id="cadeau-title" data-split data-anim>
-            <span class="line"><span>Offrir <em>une heure</em></span></span>
-            <span class="line"><span>à quelqu'un.</span></span>
-          </h2>
-          <p>Un soin précis ou un montant libre à partir de 30 €. Imprimé sur papier épais, glissé dans une enveloppe scellée, valable un an.</p>
-          <ul class="cadeau__list">
-            <li>À retirer à l'institut ou envoyé par e-mail en PDF</li>
-            <li>Personnalisé avec votre message</li>
-            <li>Réglable sur place ou par téléphone</li>
-          </ul>
-          <a class="btn btn--light" href="rendez-vous.html?soin=bon-cadeau"><span>Demander un bon cadeau</span></a>
-        </div>
-
-        <div class="cadeau__card" aria-hidden="true">
-          <div class="giftcard">
-            <span class="giftcard__brand">Atelier <em>Nacre</em></span>
-            <span class="giftcard__label">Bon pour</span>
-            <span class="giftcard__value">Une heure,<br><em>rien que pour vous.</em></span>
-            <span class="giftcard__foot">N° 0127 — valable 12 mois</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== APPEL FINAL ===================== -->
-    <section class="carte-cta" aria-labelledby="cta-title">
-      <h2 class="title" id="cta-title" data-split>
-        <span class="line"><span>Une envie, un <em>créneau ?</em></span></span>
-      </h2>
-      <div class="carte-cta__actions">
-        <a class="btn btn--fill" href="rendez-vous.html"><span>Prendre rendez-vous</span></a>
-        <a class="link-arrow" href="tel:+33563000000">Ou appeler le 05 63 00 00 00</a>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <div class="footer__top">
-      <div>
-        <p class="eyebrow">Atelier Nacre</p>
-        <p>Institut de beauté<br>12 rue Fictive, 81100 Castres<br><a href="tel:+33563000000">05 63 00 00 00</a></p>
-      </div>
-      <nav aria-label="Liens du pied de page">
-        <ul class="footer__links">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="soins.html">Soins &amp; tarifs</a></li>
-          <li><a href="institut.html">L'institut</a></li>
-          <li><a href="index.html#cadeau">Bon cadeau</a></li>
-          <li><a href="rendez-vous.html">Rendez-vous</a></li>
-          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
-        </ul>
-      </nav>
-      <div class="footer__legal">
-        <button type="button" class="link" data-open-mentions>Mentions légales</button>
-        <p>Site réalisé par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a></p>
-        <p class="footer__demo">Maquette de démonstration — institut fictif</p>
-      </div>
-    </div>
-    <p class="footer__giant" aria-hidden="true">Atelier <em>Nacre</em></p>
-  </footer>
-
-  <!-- Barre d'action mobile -->
-  <div class="mobile-bar">
-    <a href="tel:+33563000000">Appeler</a>
-    <a href="rendez-vous.html">Réserver</a>
-  </div>
-
-  <!-- ===================== MODALE MENTIONS LÉGALES ===================== -->
-  <dialog class="modal" id="mentions" aria-labelledby="mentions-title">
-    <div class="modal__inner">
-      <button type="button" class="modal__close" data-close-mentions aria-label="Fermer les mentions légales">Fermer</button>
-      <h2 id="mentions-title">Mentions légales</h2>
-      <h3>Éditeur</h3>
-      <p>Atelier Nacre (institut fictif — maquette de démonstration)<br>12 rue Fictive, 81100 Castres — 05 63 00 00 00<br>SIRET : à compléter — Responsable de la publication : Claire Fabre</p>
-      <h3>Conception</h3>
-      <p>Vitrine &amp; Co — Soual (Tarn)</p>
-      <h3>Hébergement</h3>
-      <p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA (ou GitHub Pages, GitHub Inc., à adapter).</p>
-      <h3>Données personnelles</h3>
-      <p>Les informations envoyées par le formulaire (nom, téléphone, soin, message) servent uniquement à traiter votre demande de rendez-vous. Elles sont transmises via Formspree et conservées au maximum 12 mois. Vous pouvez demander leur consultation ou leur suppression par téléphone ou à l'institut.</p>
-      <h3>Cookies</h3>
-      <p>Ce site ne dépose aucun cookie de mesure d'audience ni publicitaire. La carte OpenStreetMap peut déposer des cookies techniques.</p>
-    </div>
-  </dialog>
+<footer class="pied"><p><strong>Atelier Nacre</strong>, institut de beauté à Castres. Entreprise fictive : site de démonstration créé par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>. Aucun avis client n’a été inventé.</p><p><a href="mentions-legales.html">Mentions légales</a></p></footer>
+<div class="barre"><a href="tel:+33536491840">Appeler</a><a href="#rendez-vous">Rendez-vous</a></div>
+<script src="js/main.js" defer></script>
 </body>
 </html>
